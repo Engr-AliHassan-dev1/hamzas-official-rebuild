@@ -529,3 +529,198 @@ main > section:first-child, .lx-work { background: radial-gradient(60% 60% at 85
 .hx-ct::after { bottom: calc(100% + 8px); padding: 6px 10px; font-size: .6875rem; }
 @media (max-width: 640px) { .hx-ct { width: 48px; height: 48px; border-radius: 15px; } }
 @media (prefers-reduced-motion: reduce) { .hx-ct.is-pressed::before, .hx-ct__ripple { animation-duration: 1ms; } }
+
+/* =====================================================================
+   Pass 5: Included list card spacing, medium review boxes, mobile polish
+   ===================================================================== */
+
+/* ---- "What's included" cards: clean breathing room around numbers & gaps ---- */
+.svc-incl {
+  display: grid;
+  gap: 10px;
+  border-top: 0;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+.svc-incl li {
+  grid-template-columns: 2.3rem 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 15px 20px;
+  border: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  border-radius: 14px;
+  line-height: 1.4;
+}
+.svc-incl li::before {
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.svc-incl li:hover {
+  border-color: rgba(196, 82, 27, .55);
+  border-bottom-color: rgba(196, 82, 27, .55);
+}
+
+/* ---- Reviews: balanced medium boxes (both marquee & static grid) ---- */
+.hx-rev {
+  gap: clamp(1.75rem, 4.5vw, 5rem);
+}
+.hx-rev__card {
+  padding: 20px 22px;
+  border-radius: 14px;
+}
+.hx-rev__cstars {
+  margin: 12px 0 8px;
+  font-size: .85rem;
+}
+.hx-rev__q {
+  font-size: clamp(1rem, .94rem + .3vw, 1.25rem);
+  line-height: 1.38;
+}
+.hx-marq {
+  gap: 14px;
+}
+.hx-marq__track {
+  gap: 14px;
+}
+.hx-marq .hx-rev__card {
+  width: clamp(235px, 22vw, 290px);
+  padding: 18px 20px;
+  border-radius: 14px;
+}
+.hx-marq .hx-rev__av {
+  width: 36px;
+  height: 36px;
+  font-size: .78rem;
+}
+.hx-marq .hx-rev__who strong {
+  font-size: .9rem;
+}
+.hx-marq .hx-rev__cstars {
+  margin: 10px 0 7px;
+  font-size: .8rem;
+}
+.hx-marq .hx-rev__q {
+  font-size: clamp(.95rem, .9rem + .2vw, 1.1rem);
+  line-height: 1.35;
+}
+
+/* ---- Mobile-first polish for phone users (<= 640px & <= 480px) ---- */
+html, body {
+  overflow-x: clip;
+}
+@media (max-width: 760px) {
+  .wk-filter__in {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wk-filter__in::-webkit-scrollbar {
+    display: none;
+  }
+  .lx-social {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lx-social a {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .lx-hero__content {
+    padding: 104px var(--pad) 96px;
+  }
+  .lx-hero__actions .lx-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hx-intro__lead {
+    font-size: clamp(1.9rem, 7.5vw, 2.6rem);
+  }
+  .hx-intro__body {
+    font-size: .96875rem;
+    line-height: 1.68;
+  }
+  .hx-flow__ui {
+    gap: 12px;
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
+  }
+  .hx-round {
+    width: 46px;
+    height: 46px;
+  }
+  .hx-rev__big {
+    margin: var(--s-4) 0 var(--s-3);
+    font-size: clamp(4.25rem, 19vw, 6.25rem);
+  }
+  .hx-rev__stars {
+    font-size: 1.5rem;
+  }
+  .hx-rev__bars {
+    max-width: 100%;
+    margin-top: var(--s-4);
+  }
+  .hx-marq .hx-rev__card {
+    width: min(76vw, 270px);
+    padding: 16px 18px;
+  }
+  .hx-marq {
+    -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .svc-incl li {
+    padding: 13px 16px;
+    font-size: .9375rem;
+  }
+  .lx-form {
+    padding: 1.35rem 1.15rem;
+    border-radius: 20px;
+  }
+  .lx-field input, .lx-field textarea, .lx-field select {
+    font-size: 16px; /* prevents iOS zoom on focus */
+    padding: 14px 15px;
+  }
+  .hx-contacts {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hx-ct {
+    width: 52px;
+    height: 52px;
+  }
+  .hx-ch__proof, .hx-ch--flip .hx-ch__proof {
+    right: 0;
+    left: auto;
+    width: 58%;
+    max-width: calc(100% - 12px);
+  }
+  .hx-ch__actions {
+    gap: 14px;
+    margin-top: var(--s-5);
+  }
+  .hx-ch__actions .lx-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hx-jump a {
+    padding: 16px 14px;
+    font-size: 1.05rem;
+  }
+  .hx-hs__img {
+    height: clamp(240px, 46vh, 380px);
+  }
+}
+@media (max-width: 400px) {
+  .hx-rev__card, .hx-marq .hx-rev__card {
+    padding: 14px 16px;
+  }
+  .svc-incl li {
+    padding: 12px 14px;
+    grid-template-columns: 2rem 1fr;
+  }
+}
+
